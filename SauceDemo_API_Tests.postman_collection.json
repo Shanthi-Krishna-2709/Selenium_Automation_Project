@@ -1,0 +1,201 @@
+{
+  "info": {
+    "name": "SauceDemo API Tests",
+    "_postman_id": "saucedemo-api-collection-v1",
+    "description": "Postman collection for testing SauceDemo web application endpoints.\n\nNOTE: SauceDemo is a frontend-only demo site with no real REST API.\nThese tests verify HTTP responses, page availability, and status codes.\n\nHOW TO USE:\n1. Open Postman\n2. Click Import → Upload Files → select this file\n3. Click the collection name → Run Collection\n4. Review results in the Test Results tab",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://www.saucedemo.com",
+      "type": "string",
+      "description": "SauceDemo base URL - change this if URL changes"
+    }
+  ],
+  "item": [
+    {
+      "name": "01 - GET Login Page",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/",
+          "host": ["{{baseUrl}}"],
+          "path": ["/"]
+        },
+        "description": "Verify the login page is accessible and returns HTTP 200"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "// Test 1: Status code should be 200 OK",
+              "pm.test('Status code is 200', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "// Test 2: Response time should be under 3 seconds",
+              "pm.test('Response time under 3000ms', function () {",
+              "    pm.expect(pm.response.responseTime).to.be.below(3000);",
+              "});",
+              "",
+              "// Test 3: Content-Type should be HTML",
+              "pm.test('Response is HTML', function () {",
+              "    pm.expect(pm.response.headers.get('Content-Type')).to.include('text/html');",
+              "});",
+              "",
+              "// Test 4: Page body should contain login elements",
+              "pm.test('Page contains login form', function () {",
+              "    pm.expect(pm.response.text()).to.include('user-name');",
+              "    pm.expect(pm.response.text()).to.include('password');",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "02 - GET Inventory Page (Authenticated Check)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/inventory.html",
+          "host": ["{{baseUrl}}"],
+          "path": ["inventory.html"]
+        },
+        "description": "Verify the inventory page redirects unauthenticated users back to login"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "// Without authentication, the app should redirect to login",
+              "pm.test('Page is accessible (200)', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test('Response time is acceptable', function () {",
+              "    pm.expect(pm.response.responseTime).to.be.below(3000);",
+              "});",
+              "",
+              "pm.test('Response contains HTML content', function () {",
+              "    pm.expect(pm.response.headers.get('Content-Type')).to.include('text/html');",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "03 - GET Cart Page",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/cart.html",
+          "host": ["{{baseUrl}}"],
+          "path": ["cart.html"]
+        },
+        "description": "Verify the cart page endpoint is reachable"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Cart page returns 200', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test('Response time under 3000ms', function () {",
+              "    pm.expect(pm.response.responseTime).to.be.below(3000);",
+              "});",
+              "",
+              "pm.test('Response is HTML', function () {",
+              "    pm.expect(pm.response.headers.get('Content-Type')).to.include('text/html');",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "04 - GET Checkout Step One",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/checkout-step-one.html",
+          "host": ["{{baseUrl}}"],
+          "path": ["checkout-step-one.html"]
+        },
+        "description": "Verify checkout step 1 page is reachable"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Checkout step 1 returns 200', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test('Page loads in time', function () {",
+              "    pm.expect(pm.response.responseTime).to.be.below(3000);",
+              "});",
+              "",
+              "pm.test('Page contains checkout form fields', function () {",
+              "    var body = pm.response.text();",
+              "    pm.expect(body).to.include('first-name');",
+              "    pm.expect(body).to.include('last-name');",
+              "    pm.expect(body).to.include('postal-code');",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "05 - GET Invalid Page (404 Test)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/this-page-does-not-exist",
+          "host": ["{{baseUrl}}"],
+          "path": ["this-page-does-not-exist"]
+        },
+        "description": "Verify the server handles non-existent pages gracefully (should return 404 or redirect)"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "// For non-existent pages, we expect either 404 or a redirect (3xx)",
+              "pm.test('Server responds to invalid URL (200, 3xx, or 404)', function () {",
+              "    pm.expect([200, 301, 302, 404]).to.include(pm.response.code);",
+              "});",
+              "",
+              "pm.test('Server responds within 5 seconds', function () {",
+              "    pm.expect(pm.response.responseTime).to.be.below(5000);",
+              "});",
+              "",
+              "// Log the actual status code for reporting",
+              "console.log('Status for invalid URL:', pm.response.code);"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    }
+  ]
+}

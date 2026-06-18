@@ -1,0 +1,118 @@
+# Jira Bug Report Templates — SauceDemo
+# ============================================================
+# Copy any template below to create a new Jira Bug issue.
+# Issue Type = Bug
+# ============================================================
+
+
+==============================================================
+BUG-001 (SAMPLE - Known Issue)
+==============================================================
+Title:        problem_user: Product images show wrong items
+Reporter:     QA Tester
+Priority:     High
+Severity:     Major
+Labels:       bug, problem_user, ui, regression
+Module:       Products Page
+Environment:  Chrome 124, Windows 11 / macOS Sonoma
+Status:       Open
+
+Summary:
+  When logged in as "problem_user", product images display incorrectly.
+  All images show the same wrong item instead of the correct product photo.
+
+Steps to Reproduce:
+  1. Navigate to https://www.saucedemo.com
+  2. Login with: username=problem_user, password=secret_sauce
+  3. Observe the product images on the inventory page
+
+Actual Result:
+  All 6 product cards display the same incorrect image
+  (appears to be the image for "Sauce Labs Onesie" shown for all items)
+
+Expected Result:
+  Each product should display its own unique product image
+
+Attachments:
+  [ Screenshot: problem_user_wrong_images.png ]
+
+Reproducibility: 100% - happens every time with problem_user
+Workaround: Use standard_user account (images display correctly)
+
+---
+
+==============================================================
+BUG REPORT TEMPLATE (blank — fill in for new bugs)
+==============================================================
+Title:        [Short descriptive title - what is broken]
+Reporter:     [Your name]
+Priority:     Critical / High / Medium / Low
+Severity:     Blocker / Major / Minor / Trivial
+Labels:       bug, [module name], [browser]
+Module:       Login / Products / Cart / Checkout
+Environment:
+  - Browser: [Chrome XX / Firefox XX / Safari XX]
+  - OS: [Windows 11 / macOS / Ubuntu]
+  - URL: https://www.saucedemo.com
+  - User Account: [standard_user / locked_out_user / etc.]
+Status:       Open
+
+Summary:
+  [One paragraph describing what is broken and the impact]
+
+Steps to Reproduce:
+  1. [First step]
+  2. [Second step]
+  3. [Continue until the bug appears]
+  4. [Step where bug is observed]
+
+Actual Result:
+  [What actually happened — be specific]
+
+Expected Result:
+  [What should have happened — refer to requirements or acceptance criteria]
+
+Attachments:
+  [ Screenshot / Screen recording / Console logs ]
+
+Reproducibility: [100% / Intermittent (X/10 times) / Once]
+Related Test Case: [JIRA-TC-XXX]
+Workaround: [Any temporary workaround, or "None"]
+---
+
+==============================================================
+BUG-002 (SAMPLE - Checkout Related)
+==============================================================
+Title:        Checkout: Cancel button on Step 2 goes to inventory, not cart
+Reporter:     QA Tester
+Priority:     Medium
+Severity:     Minor
+Labels:       bug, checkout, navigation
+Module:       Checkout
+Environment:  Chrome 124, standard_user
+Status:       Open
+
+Summary:
+  When a user clicks "Cancel" on the checkout overview (step 2) page,
+  they are redirected to the inventory/products page instead of the cart.
+  The user loses context about what was in their cart.
+
+Steps to Reproduce:
+  1. Login as standard_user
+  2. Add any item to cart
+  3. Click Cart → Click Checkout
+  4. Enter info (First Name, Last Name, Zip) → Click Continue
+  5. On the "Checkout: Overview" page, click "Cancel"
+
+Actual Result:
+  User is redirected to /inventory.html (products page)
+
+Expected Result:
+  User should be redirected back to /cart.html to review their cart
+
+Attachments:
+  [ Screenshot: cancel_redirect_inventory.png ]
+
+Reproducibility: 100%
+Related Test Case: JIRA-TC-015
+Workaround: User must manually navigate back to cart via cart icon

@@ -1,0 +1,308 @@
+# Jira Test Cases — SauceDemo Testing Project
+# ============================================================
+# HOW TO USE IN JIRA:
+#   1. Go to your Jira project → Create Issue
+#   2. Set Issue Type = "Test" (or "Story" if no Test type)
+#   3. Copy each test case below into a new Jira issue
+#   4. Use the labels: saucedemo, regression, manual
+#   5. Assign priority as marked below
+# ============================================================
+
+
+==============================================================
+MODULE: LOGIN / AUTHENTICATION
+==============================================================
+
+[JIRA-TC-001]
+Title:       Valid Login with Standard User
+Priority:    High
+Module:      Login
+Labels:      login, smoke-test, regression
+Preconditions:
+  - Browser is open
+  - Navigate to https://www.saucedemo.com
+
+Steps:
+  1. Enter username: standard_user
+  2. Enter password: secret_sauce
+  3. Click the Login button
+
+Expected Result:
+  - User is redirected to the Products page (/inventory.html)
+  - Page title shows "Products"
+  - No error messages are visible
+
+Status: TODO
+---
+
+[JIRA-TC-002]
+Title:       Login with Locked Out User
+Priority:    High
+Module:      Login
+Labels:      login, negative-test, regression
+Preconditions:
+  - Browser is open
+  - Navigate to https://www.saucedemo.com
+
+Steps:
+  1. Enter username: locked_out_user
+  2. Enter password: secret_sauce
+  3. Click the Login button
+
+Expected Result:
+  - User is NOT redirected to the products page
+  - Error message displayed: "Epic sadface: Sorry, this user has been locked out."
+  - User remains on the login page
+
+Status: TODO
+---
+
+[JIRA-TC-003]
+Title:       Login with Incorrect Password
+Priority:    High
+Module:      Login
+Labels:      login, negative-test
+Preconditions:
+  - Navigate to https://www.saucedemo.com
+
+Steps:
+  1. Enter username: standard_user
+  2. Enter password: wrongpassword
+  3. Click the Login button
+
+Expected Result:
+  - Error message: "Username and password do not match any user..."
+  - User remains on login page
+
+Status: TODO
+---
+
+[JIRA-TC-004]
+Title:       Login with Empty Username Field
+Priority:    Medium
+Module:      Login
+Labels:      login, negative-test, validation
+
+Steps:
+  1. Leave username field empty
+  2. Enter password: secret_sauce
+  3. Click Login
+
+Expected Result:
+  - Error: "Epic sadface: Username is required"
+
+Status: TODO
+---
+
+[JIRA-TC-005]
+Title:       Logout After Successful Login
+Priority:    Medium
+Module:      Login
+Labels:      login, logout, regression
+
+Steps:
+  1. Log in as standard_user
+  2. Click the hamburger menu (top left)
+  3. Click "Logout"
+
+Expected Result:
+  - User is redirected back to the login page
+  - Session is cleared (cannot navigate back to inventory)
+
+Status: TODO
+
+
+==============================================================
+MODULE: PRODUCTS / INVENTORY
+==============================================================
+
+[JIRA-TC-006]
+Title:       Products Page Displays 6 Items
+Priority:    High
+Module:      Products
+Labels:      products, smoke-test, regression
+Preconditions:
+  - Logged in as standard_user
+
+Steps:
+  1. Observe the products page after login
+
+Expected Result:
+  - Exactly 6 product items are displayed
+  - Each product shows: name, description, price, image, "Add to cart" button
+
+Status: TODO
+---
+
+[JIRA-TC-007]
+Title:       Sort Products by Name A to Z
+Priority:    Medium
+Module:      Products
+Labels:      products, sorting, regression
+
+Steps:
+  1. Log in as standard_user
+  2. On products page, click the sort dropdown
+  3. Select "Name (A to Z)"
+
+Expected Result:
+  - Products reorder alphabetically A→Z
+  - First product: "Sauce Labs Backpack"
+  - Last product: "Test.allTheThings() T-Shirt"
+
+Status: TODO
+---
+
+[JIRA-TC-008]
+Title:       Sort Products by Price Low to High
+Priority:    Medium
+Module:      Products
+Labels:      products, sorting
+
+Steps:
+  1. Log in as standard_user
+  2. Click sort dropdown → "Price (low to high)"
+
+Expected Result:
+  - Cheapest product ($7.99 Onesie) appears first
+  - Most expensive product ($49.99 Fleece Jacket) appears last
+
+Status: TODO
+
+
+==============================================================
+MODULE: SHOPPING CART
+==============================================================
+
+[JIRA-TC-009]
+Title:       Add Single Item to Cart
+Priority:    High
+Module:      Cart
+Labels:      cart, smoke-test, regression
+
+Steps:
+  1. Log in as standard_user
+  2. Click "Add to cart" on any product
+  3. Check the cart icon (top right)
+
+Expected Result:
+  - Cart icon badge shows "1"
+  - Button text changes to "Remove"
+
+Status: TODO
+---
+
+[JIRA-TC-010]
+Title:       Add Multiple Items to Cart
+Priority:    High
+Module:      Cart
+Labels:      cart, regression
+
+Steps:
+  1. Log in as standard_user
+  2. Click "Add to cart" on 3 different products
+
+Expected Result:
+  - Cart badge shows "3"
+  - Cart page shows all 3 items
+
+Status: TODO
+---
+
+[JIRA-TC-011]
+Title:       Remove Item from Cart
+Priority:    High
+Module:      Cart
+Labels:      cart, regression
+
+Steps:
+  1. Log in, add 2 items to cart
+  2. Click cart icon to open cart
+  3. Click "Remove" on one item
+
+Expected Result:
+  - That item is removed from cart list
+  - Cart badge decrements by 1
+
+Status: TODO
+
+
+==============================================================
+MODULE: CHECKOUT
+==============================================================
+
+[JIRA-TC-012]
+Title:       Complete Full Checkout (Happy Path)
+Priority:    Critical
+Module:      Checkout
+Labels:      checkout, smoke-test, regression, end-to-end
+
+Steps:
+  1. Log in as standard_user
+  2. Add "Sauce Labs Backpack" to cart
+  3. Click cart icon → Click "Checkout"
+  4. Enter: First Name=Test, Last Name=User, Zip=12345
+  5. Click "Continue"
+  6. Review order summary → Click "Finish"
+
+Expected Result:
+  - Confirmation page shows: "Thank you for your order!"
+  - Sub-text: "Your order has been dispatched..."
+  - "Back Home" button is visible
+
+Status: TODO
+---
+
+[JIRA-TC-013]
+Title:       Checkout Fails with Missing First Name
+Priority:    High
+Module:      Checkout
+Labels:      checkout, validation, negative-test
+
+Steps:
+  1. Add item to cart → Go to checkout
+  2. Leave First Name empty
+  3. Enter Last Name and Zip → Click Continue
+
+Expected Result:
+  - Error: "Error: First Name is required"
+  - User stays on the info entry page
+
+Status: TODO
+---
+
+[JIRA-TC-014]
+Title:       Order Summary Shows Correct Pricing
+Priority:    High
+Module:      Checkout
+Labels:      checkout, pricing, regression
+
+Steps:
+  1. Add Sauce Labs Backpack ($29.99) to cart
+  2. Proceed through checkout info page
+  3. View order summary page
+
+Expected Result:
+  - Item total: $29.99
+  - Tax: $2.40 (8% tax)
+  - Total: $32.39
+
+Status: TODO
+---
+
+[JIRA-TC-015]
+Title:       Cancel Checkout Returns to Products
+Priority:    Medium
+Module:      Checkout
+Labels:      checkout, navigation
+
+Steps:
+  1. Add item to cart → Go to checkout
+  2. Fill in info → Click Continue
+  3. On summary page, click "Cancel"
+
+Expected Result:
+  - User is returned to the products/inventory page
+  - Cart still contains the item
+
+Status: TODO
